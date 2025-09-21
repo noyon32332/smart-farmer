@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Farmer - Profile</title>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+  </head>
+  <body>
+    <header>
+      <nav class="container">
+        <a href="../index.html" class="logo">
+          <img src="../logo.png" alt="Smart Farmer" class="logo-img" />
+          <span class="logo-text">Smart Farmer</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="marketplace.html">Buy & Sell</a></li>
+          <li><a href="medicine.html">Medicine</a></li>
+          <li><a href="agri-info.html">Agri Info</a></li>
+          <li><a href="profile.html">Profile</a></li>
+        </ul>
+        <div class="auth-buttons" id="auth-buttons">
+          <a href="login.html" class="btn btn-secondary">Login</a>
+          <a href="register.html" class="btn btn-primary">Sign Up</a>
+        </div>
+        <div class="user-info hidden" id="user-info">
+          <span id="username">Welcome, User!</span>
+          <a href="#" class="btn btn-secondary" onclick="logout()">Logout</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Profile Page -->
+      <div id="profile" class="page active-page">
+        <div class="container">
+          <div class="profile-container">
+            <div class="profile-header">
+              <div class="profile-avatar">👨‍🌾</div>
+              <h2 id="profile-name">Farmer Name</h2>
+              <!-- <p id="profile-location">Farm Location</p> -->
+            </div>
+
+            <div class="profile-body">
+              <form id="profile-form">
+                <div class="form-group">
+                  <label for="profile-fullname">Full Name:</label>
+                  <input
+                    type="text"
+                    id="profile-fullname"
+                    
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="profile-email">Email:</label>
+                  <input
+                    type="email"
+                    id="profile-email"
+                   
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="profile-phone">Phone:</label>
+                  <input type="tel" id="profile-phone" value="01817429405" />
+                </div>
+                <div class="form-group">
+                  <label for="profile-farm-location">Farm Location:</label>
+                  <input
+                    type="text"
+                    id="profile-farm-location"
+                    
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="profile-farm-size">Farm Size (acres):</label>
+                  <input type="number" id="profile-farm-size" />
+                </div>
+                <div class="form-group">
+                  <label for="profile-crops">Primary Crops:</label>
+                  <input
+                    type="text"
+                    id="profile-crops"
+                     
+                  />
+                </div>
+                <button type="submit" class="btn btn-primary">
+                  Update Profile
+                </button>
+              </form>
+
+              <div
+                style="
+                  margin-top: 2rem;
+                  padding-top: 2rem;
+                  border-top: 1px solid #ddd;
+                "
+              >
+                <h3>My Activities</h3>
+                <div
+                  class="features"
+                  style="
+                    grid-template-columns: 1fr 1fr;
+                    gap: 1rem;
+                    margin-top: 1rem;
+                  "
+                >
+                  <div class="feature-card">
+                    <div class="feature-icon">📦</div>
+                    <h4>Products Listed</h4>
+                    <p
+                      style="font-size: 2rem; color: #2e7d32; font-weight: bold"
+                    >
+                      12
+                    </p>
+                  </div>
+                  <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h4>Total Sales</h4>
+                    <p
+                      style="font-size: 2rem; color: #ff6b35; font-weight: bold"
+                    >
+                      45,250
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="logo">
+              <img src="logo.png" alt="Smart Farmer" class="logo-img" />
+              <span class="logo-text">Smart Farmer</span>
+            </a>
+            <p class="footer-desc">
+              Empowering farmers with technology, marketplace access, and
+              reliable information for better yields and income.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="pages/marketplace.html">Buy & Sell</a></li>
+              <li><a href="pages/medicine.html">Medicine</a></li>
+              <li><a href="pages/agri-info.html">Agri Info</a></li>
+              <li><a href="pages/profile.html">Profile</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="#">Help Center</a></li>
+              <li><a href="#">How to Sell</a></li>
+              <li><a href="#">Buyer Safety</a></li>
+              <li><a href="#">Terms & Privacy</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <ul>
+              <li>
+                <a href="mailto:support@smartfarmer.com"
+                  >support@smartfarmer.com</a
+                >
+              </li>
+              <li><a href="tel:+8801800000000">01872011264</a></li>
+              <li>Gazipur, Dhaka, Bangladesh</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p> Smart Farmer made by Durjoy, Noyon and Saiful.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook">Facebook</a>
+            <a href="#" aria-label="YouTube">YouTube</a>
+            <a href="#" aria-label="Twitter">Twitter</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="../assets/js/script.js"></script>
+    <script src="../assets/js/chatbot.js"></script>
+  </body>
+</html>

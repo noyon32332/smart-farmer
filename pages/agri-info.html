@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Farmer - Agri Info</title>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+  </head>
+  <body>
+    <header>
+      <nav class="container">
+        <a href="../index.html" class="logo">
+          <img src="../logo.png" alt="Smart Farmer" class="logo-img" />
+          <span class="logo-text">Smart Farmer</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="marketplace.html">Buy & Sell</a></li>
+          <li><a href="medicine.html">Medicine</a></li>
+          <li><a href="agri-info.html">Agri Info</a></li>
+          <li><a href="profile.html">Profile</a></li>
+        </ul>
+        <div class="auth-buttons" id="auth-buttons">
+          <a href="login.html" class="btn btn-secondary">Login</a>
+          <a href="register.html" class="btn btn-primary">Sign Up</a>
+        </div>
+        <div class="user-info hidden" id="user-info">
+          <span id="username">Welcome, User!</span>
+          <a href="#" class="btn btn-secondary" onclick="logout()">Logout</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Agricultural Information Page -->
+      <div id="agri-info" class="page active-page">
+        <div class="container">
+          <h2 style="text-align: center; color: #2e7d32; margin-bottom: 2rem">
+            Agricultural Information & Tips
+          </h2>
+
+          <div class="features">
+            <div class="feature-card">
+              <div class="feature-icon">🌦️</div>
+              <h3>Weather Information</h3>
+              <a href="../weather.html" class="btn btn-primary">Check Now </a>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon">🌾</div>
+              <h3>Crop Rotation Guide</h3>
+              <p><strong>Current Season:</strong> Kharif crops recommended</p>
+              <ul style="text-align: left; margin-top: 1rem">
+                <li>Rice - Plant by July</li>
+                <li>Cotton - Good for this region</li>
+                <li>Sugarcane - Long-term crop</li>
+                <li>Maize - Quick growing option</li>
+              </ul>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon">📊</div>
+              <h3>Market Prices</h3>
+              <p><strong>Today's Mandi Prices:</strong></p>
+              <ul style="text-align: left; margin-top: 1rem">
+                <li>Wheat: 2,145/quintal</li>
+                <li>Rice: 1,940/quintal</li>
+                <li>Onion: 3,200/quintal</li>
+                <li>Potato: 1,850/quintal</li>
+              </ul>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon">🚜</div>
+              <h3>Farming Techniques</h3>
+              <p><strong>Featured Article:</strong></p>
+              <p>
+                "Drip irrigation can increase crop yield by 30-50% while
+                reducing water usage by 40%."
+              </p>
+              <a href="#" class="btn btn-primary">Read Full Article</a>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon">🐛</div>
+              <h3>Pest Control</h3>
+              <p><strong>Common Pests This Season:</strong></p>
+              <ul style="text-align: left; margin-top: 1rem">
+                <li>Brown Plant Hopper in rice</li>
+                <li>Aphids in vegetables</li>
+                <li>Bollworm in cotton</li>
+              </ul>
+              <a href="#" class="btn btn-primary">Control Methods</a>
+            </div>
+
+            <div class="feature-card">
+              <div class="feature-icon">💰</div>
+              <h3>Government Schemes</h3>
+              <p><strong>Available Subsidies:</strong></p>
+              <ul style="text-align: left; margin-top: 1rem">
+                <li></li>
+                <li>Fertilizer Subsidy: Up to 50%</li>
+                <li>Crop Insurance Available</li>
+              </ul>
+              <a href="#" class="btn btn-primary">Apply Now</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="../index.html" class="logo">
+              <img src="../logo.png" alt="Smart Farmer" class="logo-img" />
+              <span class="logo-text">Smart Farmer</span>
+            </a>
+            <p class="footer-desc">
+              Empowering farmers with technology, marketplace access, and
+              reliable information for better yields and income.
+            </p>
+          </div>
+           <div class="footer-col">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="#">Help Center</a></li>
+              <li><a href="#">How to Sell</a></li>
+              <li><a href="#">Buyer Safety</a></li>
+              <li><a href="#">Terms & Privacy</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <ul>
+              <li>
+                <a href="mailto:support@smartfarmer.com"
+                  >support@smartfarmer.com</a
+                >
+              </li>
+              <li><a href="tel:+8801800000000">01872011264</a></li>
+              <li>Gazipur, Dhaka, Bangladesh</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p> Smart Farmer made by Durjoy, Noyon and Saiful.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook">Facebook</a>
+            <a href="#" aria-label="YouTube">YouTube</a>
+            <a href="#" aria-label="Twitter">Twitter</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="../assets/js/script.js"></script>
+    <script src="../assets/js/chatbot.js"></script>
+  </body>
+</html>

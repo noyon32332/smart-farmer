@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Farmer - Marketplace</title>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+  </head>
+  <body>
+    <header>
+      <nav class="container">
+        <a href="../index.html" class="logo">
+          <img src="../logo.png" alt="Smart Farmer" class="logo-img" />
+          <span class="logo-text">Smart Farmer</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="marketplace.html">Buy & Sell</a></li>
+          <li><a href="medicine.html">Medicine</a></li>
+          <li><a href="agri-info.html">Agri Info</a></li>
+          <li><a href="profile.html">Profile</a></li>
+        </ul>
+        <div class="auth-buttons" id="auth-buttons">
+          <a href="login.html" class="btn btn-secondary">Login</a>
+          <a href="register.html" class="btn btn-primary">Sign Up</a>
+        </div>
+        <div class="user-info hidden" id="user-info">
+          <span id="username">Welcome, User!</span>
+          <a href="#" class="btn btn-secondary" onclick="logout()">Logout</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Marketplace Page -->
+      <div id="marketplace" class="page active-page">
+        <div class="container">
+          <h2 style="text-align: center; color: #2e7d32; margin-bottom: 2rem">
+            Agricultural Marketplace
+          </h2>
+
+          <div style="text-align: center; margin-bottom: 2rem">
+            <button class="btn btn-primary" onclick="showAddProductForm()">
+              + Add Product to Sell
+            </button>
+          </div>
+
+          <div id="add-product-form" class="form-container hidden">
+            <h3>Add New Product</h3>
+            <form id="product-form">
+              <div class="form-group">
+                <label for="product-category">Category:</label>
+                <select id="product-category" required>
+                  <option value="">Select a category</option>
+                  <option value="food-crops">Food Crops (খাদ্যশস্য)</option>
+                  <option value="oil-crops">Oil Crops (তেলবীজ শস্য)</option>
+                  <option value="cash-crops">Cash Crops (নগদ ফসল)</option>
+                  <option value="fruits">Fruits (ফলমূল)</option>
+                  <option value="vegetables">Vegetables (শাকসবজি)</option>
+                  <option value="spices">Spices (মসলা)</option>
+                  <option value="fodder-crops">
+                    Fodder Crops (পশুখাদ্য ফসল)
+                  </option>
+                  <option value="forestry">
+                    Forestry & Horticultural Products (বনজ ও উদ্যানজাত পণ্য)
+                  </option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="product-name">Product Name:</label>
+                <input type="text" id="product-name" required />
+              </div>
+              <div class="form-group">
+                <label for="product-price">Price (৳):</label>
+                <input type="number" id="product-price" required />
+              </div>
+              <div class="form-group">
+                <label for="product-quantity">Quantity:</label>
+                <input type="text" id="product-quantity" required />
+              </div>
+              <div class="form-group">
+                <label for="product-description">Description:</label>
+                <textarea id="product-description" rows="3" required></textarea>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                  Add Product
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  onclick="hideAddProductForm()"
+                >
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Category Navigation -->
+          <div class="category-nav">
+            <button class="category-btn active" data-category="all">
+              All Products
+            </button>
+            <button class="category-btn" data-category="food-crops">
+              Food Crops (খাদ্যশস্য)
+            </button>
+            <button class="category-btn" data-category="oil-crops">
+              Oil Crops (তেলবীজ শস্য)
+            </button>
+            <button class="category-btn" data-category="cash-crops">
+              Cash Crops (নগদ ফসল)
+            </button>
+            <button class="category-btn" data-category="fruits">
+              Fruits (ফলমূল)
+            </button>
+            <button class="category-btn" data-category="vegetables">
+              Vegetables (শাকসবজি)
+            </button>
+            <button class="category-btn" data-category="spices">
+              Spices (মসলা)
+            </button>
+            <button class="category-btn" data-category="fodder-crops">
+              Fodder Crops (পশুখাদ্য ফসল)
+            </button>
+            <button class="category-btn" data-category="forestry">
+              Forestry & Horticultural (বনজ ও উদ্যানজাত)
+            </button>
+          </div>
+
+          <!-- Search Box -->
+          <div class="search-container">
+            <div class="search-box">
+              <input
+                type="text"
+                class="search-input"
+                placeholder="Search products..."
+                id="search-input"
+              />
+              <button class="search-btn">Search</button>
+            </div>
+          </div>
+
+          <!-- Products Grid -->
+          <div class="marketplace" id="products-grid">
+            <!-- Food Crops -->
+            <div class="product-card" data-category="food-crops">
+              <div class="product-image">🌾</div>
+              <div class="product-info">
+                <h4>Rice (ধান)</h4>
+                <p>High-quality basmati rice, freshly harvested</p>
+                <p class="price">45/kg</p>
+                <button class="btn btn-primary">Contact Seller</button>
+              </div>
+            </div>
+
+            <div class="product-card" data-category="food-crops">
+              <div class="product-image">🌾</div>
+              <div class="product-info">
+                <h4>Wheat (গম)</h4>
+                <p>Organic wheat grains, perfect for flour</p>
+                <p class="price">40/kg</p>
+                <button class="btn btn-primary">Contact Seller</button>
+              </div>
+            </div>
+
+            <div class="product-card" data-category="food-crops">
+              <div class="product-image">🌽</div>
+              <div class="product-info">
+                <h4>Maize (ভুট্টা)</h4>
+                <p>Fresh sweet corn, perfect for consumption</p>
+                <p class="price">25/kg</p>
+                <button class="btn btn-primary">Contact Seller</button>
+              </div>
+            </div>
+
+            <div class="product-card" data-category="food-crops">
+              <div class="product-image">🥜</div>
+              <div class="product-info">
+                <h4>Lentils (ডাল)</h4>
+                <p>Various types of protein-rich lentils</p>
+                <p class="price">80/kg</p>
+                <button class="btn btn-primary">Contact Seller</button>
+              </div>
+            </div>
+
+            <!-- Oil Crops -->
+            <div class="product-card" data-category="oil-crops">
+              <div class="product-image">🌱</div>
+              <div class="product-info">
+                <h4>Sesame (তিল)</h4>
+                <p>Organic sesame seeds for oil extraction</p>
+                <p class="price">120/kg</p>
+                <button class="btn btn-primary">Contact Seller</button>
+              </div>
+            </div>
+
+            <div class="product-card" data-category="oil-crops">
+              <div class="product-image">🌱</div>
+              <div class="product-info">
+                <h4>Soybean (সয়াবিন)</h4>
+                <p>High-quality soybeans for oil and food</p>
+                <p class="price">60/kg</p>
+                <button class="btn btn-primary">Contact Seller</button>
+              </div>
+            </div>
+
+            <div class="product-card" data-category="oil-crops">
+              <div class="product-image">🌻</div>
+              <div class="product-info">
+                <h4>Sunflower (সূর্যমুখী)</h4>
+                <p>Sunflower seeds for oil production</p>
+                <p class="price">90/kg</p>
+                <button class="btn btn-primary">Contact Seller</button>
+              </div>
+            </div>
+
+            <div class="product-card" data-category="oil-crops">
+              <div class="product-image">🥜</div>
+              <div class="product-info">
+                <h4>Peanut (চিনাবাদাম)</h4>
+                <p>Fresh peanuts for oil and direct consumption</p>
+                <p class="price">85/kg</p>
+                <button class="btn btn-primary">Contact Seller</button>
+              </div>
+            </div>
+
+            <!-- Cash Crops -->
+            <div class="product-card" data-category="cash-crops">
+              <div class="product-image">🌿</div>
+              <div class="product-info">
+                <h4>Jute (পাট)</h4>
+                <p>High-quality jute fiber for various uses</p>
+                <p class="price">55/kg</p>
+                <button class="btn btn-primary">Contact Seller</button>
+              </div>
+            </div>
+
+            <div class="product-card" data-category="cash-crops">
+              <div class="product-image">🌿</div>
+              <div class="product-info">
+                <h4>Cotton (তুলা)</h4>
+                <p>Organic cotton, freshly harvested</p>
+                <p class="price">110/kg</p>
+                <button class="btn btn-primary">Contact Seller</button>
+              </div>
+            </div>
+
+            <!-- Fruits -->
+            <div class="product-card" data-category="fruits">
+              <div class="product-image">🍒</div>
+              <div class="product-info">
+                <h4>Litchi (লিচু)</h4>
+                <p>Fresh and juicy litchi from Rajshahi</p>
+                <p class="price">120/kg</p>
+                <button class="btn btn-primary">Contact Seller</button>
+              </div>
+            </div>
+
+            <div class="product-card" data-category="fruits">
+              <div class="product-image">🍈</div>
+              <div class="product-info">
+                <h4>Papaya (পেঁপে)</h4>
+                <p>Ripe and nutritious papaya</p>
+                <p class="price">40/kg</p>
+                <button class="btn btn-primary">Contact Seller</button>
+              </div>
+            </div>
+
+            <div class="product-card" data-category="fruits">
+              <div class="product-image">🍐</div>
+              <div class="product-info">
+                <h4>Guava (পেয়ারা)</h4>
+                <p>Fresh guava with excellent taste</p>
+                <p class="price">60/kg</p>
+                <button class="btn btn-primary">Contact Seller</button>
+              </div>
+            </div>
+
+            <!-- Vegetables -->
+            <div class="product-card" data-category="vegetables">
+              <div class="product-image">🥬</div>
+              <div class="product-info">
+                <h4>Cabbage (বাঁধাকপি)</h4>
+                <p>Fresh green cabbage, pesticide-free</p>
+                <p class="price">30/kg</p>
+                <button class="btn btn-primary">Contact Seller</button>
+              </div>
+            </div>
+
+            <div class="product-card" data-category="vegetables">
+              <div class="product-image">🥦</div>
+              <div class="product-info">
+                <h4>Cauliflower (ফুলকপি)</h4>
+                <p>Organic cauliflower, farm fresh</p>
+                <p class="price">35/kg</p>
+                <button class="btn btn-primary">Contact Seller</button>
+              </div>
+            </div>
+
+            <div class="product-card" data-category="vegetables">
+              <div class="product-image">🍆</div>
+              <div class="product-info">
+                <h4>Brinjal (বেগুন)</h4>
+                <p>Fresh purple brinjal, various types available</p>
+                <p class="price">40/kg</p>
+                <button class="btn btn-primary">Contact Seller</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="../index.html" class="logo">
+              <img src="../logo.png" alt="Smart Farmer" class="logo-img" />
+              <span class="logo-text">Smart Farmer</span>
+            </a>
+            <p class="footer-desc">
+              Empowering farmers with technology, marketplace access, and
+              reliable information for better yields and income.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="../index.html">Home</a></li>
+              <li><a href="marketplace.html">Buy & Sell</a></li>
+              <li><a href="medicine.html">Medicine</a></li>
+              <li><a href="agri-info.html">Agri Info</a></li>
+              <li><a href="profile.html">Profile</a></li>
+            </ul>
+          </div>
+            <div class="footer-col">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="#">Help Center</a></li>
+              <li><a href="#">How to Sell</a></li>
+              <li><a href="#">Buyer Safety</a></li>
+              <li><a href="#">Terms & Privacy</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contact</h4>
+            <ul>
+              <li>
+                <a href="mailto:support@smartfarmer.com"
+                  >support@smartfarmer.com</a
+                >
+              </li>
+              <li><a href="tel:+8801800000000">01872011264</a></li>
+              <li>Gazipur, Dhaka, Bangladesh</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p> Smart Farmer made by Durjoy, Noyon and Saiful.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook">Facebook</a>
+            <a href="#" aria-label="YouTube">YouTube</a>
+            <a href="#" aria-label="Twitter">Twitter</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="../assets/js/script.js"></script>
+    <script src="../assets/js/chatbot.js"></script>
+  </body>
+</html>
